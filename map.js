@@ -38,11 +38,11 @@ function FishMap(cv,M,onTap,SC,LY){
   c.setTransform(dpr,0,0,dpr,0,0);const sx=x=>(x-v.x)*k+W/2,sy=y=>(y-v.y)*k+H/2,used=[];
   if(k>16){const R=clamp(k/28,2.6,9);for(const s of spots){const x=sx(s.x),y=sy(s.y);if(x<-9||y<-9||x>W+9||y>H+9)continue;const r=lv.s.get(s);c.beginPath();c.arc(x,y,s.i==sel?R+3:R,0,7);c.fillStyle=r==-2?cols.no:lcol(r);c.fill();c.strokeStyle='#fff';c.lineWidth=R>5?2:1;c.stroke()}}
   const label=(t,x,y,f,st)=>{c.font=f;const w=c.measureText(t).width/2+4;if(x<w||x>W-w||y<14||y>H-8)return;if(used.some(u=>Math.abs(u[0]-x)<u[2]+w&&Math.abs(u[1]-y)<17))return;used.push([x,y,w]);c.textAlign='center';c.lineWidth=3.5;c.strokeStyle=cols.halo;c.strokeText(t,x,y);c.fillStyle=cols.ink;c.fillText(t,x,y);if(st){c.beginPath();c.arc(x,y+7,2.2,0,7);c.fill()}};
-  if(LY&&k>150)for(const r of LY.reef)label('Reef: '+r[0],sx(X(r[2])),sy(Y(r[1])),'italic 500 12px Archivo,sans-serif');if(LY&&k>150)for(const s of LY.shop)label(s[0]+' (tackle)',sx(X(s[2])),sy(Y(s[1])),'600 12px Archivo,sans-serif',1);
+  if(LY&&k>150)for(const r of LY.reef)label('Reef: '+r[0],sx(X(r[2])),sy(Y(r[1])),'italic 500 12px Figtree,sans-serif');if(LY&&k>150)for(const s of LY.shop)label(s[0]+' (tackle)',sx(X(s[2])),sy(Y(s[1])),'600 12px Figtree,sans-serif',1);
   if(pin)used.push([sx(pin[0]),sy(pin[1])-14,18]);
-  if(k>14)for(const l of lakes)if(l.n&&l.a*k>4)label(l.n,sx(X(l.lon)),sy(Y(l.lat))+4,'italic 600 13px Archivo,sans-serif');
-  if(k>420)for(const s of spots)if(s.i!=sel)label(s.n,sx(s.x),sy(s.y)-14,'600 13px Archivo,sans-serif');
-  const mr=k<9?1:k<18?3:k<40?6:20;for(const q of M.cities)if(q[4]<=mr)label(q[0],sx(X(q[2])),sy(Y(q[3]))-7,'600 13px Archivo,sans-serif',1);
+  if(k>14)for(const l of lakes)if(l.n&&l.a*k>4)label(l.n,sx(X(l.lon)),sy(Y(l.lat))+4,'italic 600 13px Figtree,sans-serif');
+  if(k>420)for(const s of spots)if(s.i!=sel)label(s.n,sx(s.x),sy(s.y)-14,'600 13px Figtree,sans-serif');
+  const mr=k<9?1:k<18?3:k<40?6:20;for(const q of M.cities)if(q[4]<=mr)label(q[0],sx(X(q[2])),sy(Y(q[3]))-7,'600 13px Figtree,sans-serif',1);
   if(pin){const x=sx(pin[0]),y=sy(pin[1]);c.save();c.translate(x,y);c.fillStyle='rgba(0,0,0,.3)';c.beginPath();c.ellipse(0,1,9,4,0,0,7);c.fill();c.strokeStyle='#fff';c.lineWidth=2;c.beginPath();c.arc(0,-17,14,Math.PI,0);c.closePath();c.fillStyle=cols.red;c.fill();c.stroke();c.beginPath();c.arc(0,-17,14,0,Math.PI);c.closePath();c.fillStyle='#fff';c.fill();c.strokeStyle='#33484d';c.lineWidth=1.5;c.stroke();c.fillStyle=cols.red;c.fillRect(-3,-39,6,8);c.restore()}}
  const draw=()=>{if(!raf)raf=requestAnimationFrame(()=>{if(W&&lv.c)paint();else raf=0})};
  const rescore=f=>{if(f)score=f;lv={c:new Map,r:new Map,l:new Map,s:new Map};for(const s of spots)lv.s.set(s,score(spotOf(s)));for(const s of coast)lv.c.set(s,Math.max(...['surf','pier','bay'].map(kind=>score({lat:s.lat,lon:s.lon,kind,coast:s.coast}))));for(const s of rivers)lv.r.set(s,score({lat:s.lat,lon:s.lon,kind:'river'}));for(const l of lakes)lv.l.set(l,score({lat:l.lat,lon:l.lon,kind:'lake'}));draw()};
