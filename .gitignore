@@ -1,0 +1,7 @@
+node_modules/
+build/raw/
+build/raw2/*
+!build/raw2/*.js
+build/raw3/*
+!build/raw3/get.sh
+build/tides-by-station/

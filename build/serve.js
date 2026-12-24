@@ -1,0 +1,3 @@
+// Local preview with live weather: node serve.js, then open http://localhost:4173
+const http=require('http'),fs=require('fs'),path=require('path'),root=path.join(__dirname,'..'),mt={html:'text/html',js:'text/javascript',css:'text/css',json:'application/json'};
+http.createServer((q,r)=>{const u=decodeURIComponent(q.url.split('?')[0]),f=path.join(root,u=='/'?'index.html':u);if(!f.startsWith(root))return r.writeHead(403).end();fs.readFile(f,(e,b)=>{if(e)return r.writeHead(404).end();r.writeHead(200,{'content-type':mt[f.split('.').pop()]||'application/octet-stream'});r.end(b)})}).listen(+process.env.PORT||4173,'127.0.0.1',()=>console.log('http://localhost:'+(process.env.PORT||4173)));
