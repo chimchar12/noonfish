@@ -1,0 +1,86 @@
+// Drawings: fish, knots, rigs and places, all built as SVG strings.
+let uid=0;
+// Painted by build/paint. Two sizes, picked by the browser.
+function fishArt(f){return `<img class="fish" src="fish/${f.id}-s.webp" srcset="fish/${f.id}-s.webp 360w, fish/${f.id}.webp 1000w" sizes="(max-width:820px) 45vw, 220px" width="1000" height="460" alt="${f.n}" loading="lazy">`}
+
+// ---- Knots: each step lists rope segments. b = passes behind, n = newly drawn this step.
+const HOOKR='<g fill="none" stroke="var(--steel)" stroke-width="6" stroke-linecap="round"><circle cx="336" cy="100" r="13"/><path d="M349 100H376C394 100 394 138 372 138L360 128"/></g>';
+const HOOKD='<g fill="none" stroke="var(--steel)" stroke-width="6" stroke-linecap="round"><circle cx="220" cy="112" r="13"/><path d="M220 125V178C220 204 180 204 180 176L190 184"/></g>';
+const helix=(x0,x1,n,A)=>{const o=[],N=n*2;for(let k=0;k<N;k++){let p='';for(let j=0;j<=6;j++){const u=(k+j/6)/2;p+=(j?'L':'M')+(x0+(x1-x0)*u/n).toFixed(1)+' '+(100+A*Math.cos(2*Math.PI*u)).toFixed(1)}o.push({d:p,b:k%2,c:'t'})}return o};
+const curl={d:'M336 100C360 104 352 134 318 132C296 130 284 122 270 113',c:'t'};
+const stand={d:'M0 100H336',c:'s'},wraps=helix(270,160,5,13),arc={d:'M160 113C142 118 138 84 156 58C186 18 292 22 300 84',c:'t'};
+const KNOTS={
+clinch:{n:'Improved clinch knot',good:'Best for light line up to about 15 lb',steps:[
+ {t:'Thread the eye',x:'Push the end through the hook eye. Pull 6 inches through.',s:[stand,{...curl,d:'M336 100C360 104 352 134 318 132C290 130 262 128 236 126',n:1}]},
+ {t:'Wrap five times',x:'Wind the loose end around the main line, moving away from the hook.',s:[stand,curl,...wraps.map(w=>({...w,n:1}))]},
+ {t:'Back through the small gap',x:'Bring the end back and push it through the gap right next to the eye.',s:[stand,curl,...wraps,{...arc,n:1},{d:'M300 84C302 100 302 108 303 114',c:'t',n:1},{d:'M303 114C304 134 303 148 298 166',c:'t',b:1,n:1}]},
+ {t:'Through the big loop',x:'You just made a big loop. Tuck the end up through it.',s:[stand,curl,...wraps,arc,{d:'M300 84C302 100 302 108 303 114',c:'t'},{d:'M303 114C300 128 284 116 276 96C272 86 266 78 260 68',c:'t',b:1,n:1},{d:'M260 68C252 52 244 30 238 8',c:'t',n:1}]},
+ {t:'Wet, pull, trim',x:'Wet the knot. Hold the tag end and pull the main line until the coils slide tight against the eye. Trim to 1/8 inch.',s:[stand,...helix(322,262,5,10).map(w=>({...w,n:1})),{d:'M322 110C318 96 316 84 312 74',c:'t',n:1}]}]},
+palomar:{n:'Palomar knot',good:'Very strong and hard to get wrong',down:1,steps:[
+ {t:'Double the line through',x:'Fold 6 inches of line in half. Push the folded loop through the eye.',s:[{d:'M0 93C80 93 160 105 220 105H328C350 105 350 119 328 119H220C160 119 80 107 0 107',c:'t',n:1}]},
+ {t:'Tie a loose overhand knot',x:'Bring the loop back over the doubled line, around it, and up through. Leave the hook hanging and do not tighten.',s:[{d:'M0 100C80 100 160 112 220 112H290',c:'d'},{d:'M290 112C352 112 346 36 268 34C190 32 128 48 120 94C118 112 124 128 136 130',c:'d',n:1},{d:'M136 130C156 134 164 112 172 88',c:'d',b:1,n:1},{d:'M172 88C180 66 194 46 206 22',c:'d',n:1},{d:'M201 21C203 9 216 13 211 26',c:'e',n:1}]},
+ {t:'Pass the loop over the hook',x:'Open the loop at the end and slide it down over the whole hook.',s:[{d:'M0 100C80 100 160 112 220 112H270',c:'d'},{d:'M270 112C312 110 306 52 250 50C190 48 142 60 138 98C136 116 142 128 152 128',c:'d'},{d:'M152 128C168 128 168 106 176 92',c:'d',b:1},{d:'M176 92C140 130 142 206 214 208C292 208 288 128 262 98',c:'s',n:1}]},
+ {t:'Wet, pull, trim',x:'Wet the knot. Pull the hook and both strands of line until it is tight above the eye. Trim to 1/8 inch.',s:[{d:'M0 60C80 62 150 74 208 90',c:'s',n:1},{d:'M202 78C224 70 240 84 228 96C214 106 196 98 204 86C214 78 232 92 220 108',c:'t',n:1},{d:'M226 82L250 66',c:'t',n:1}]}]}};
+function knotArt(id,k){const K=KNOTS[id],S=K.steps[k].s,N=S.filter(s=>s.n).length;let j=0;const dur=Math.max(.16,1.5/N);
+ const one=s=>{const st=s.n?` class="dr" style="animation-duration:${dur}s;animation-delay:${(s.o*dur).toFixed(2)}s"`:'';const w=s.c=='d'?14:s.c=='e'?5.5:8,col=s.c=='s'?'var(--lineA)':s.c=='t'?'var(--lineB)':'var(--lineB)';
+  return `<g fill="none"${s.b?' opacity=".8"':''}><path pathLength="1"${st} d="${s.d}" stroke="var(--panel)" stroke-width="${s.c=='e'?0:w+5}"/><path pathLength="1"${st} d="${s.d}" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/>${s.c=='d'?`<path pathLength="1"${st} d="${s.d}" stroke="var(--panel)" stroke-width="3"/>`:''}</g>`};
+ S.forEach(s=>{if(s.n)s.o=j++});
+ const back=S.filter(s=>s.b),rest=S.filter(s=>!s.b&&s.c!='x');const h=K.down?HOOKD:HOOKR;
+ return `<svg class="knot" viewBox="0 0 400 214" role="img" aria-label="${K.n}, step ${k+1}: ${K.steps[k].t}">${h}${back.map(one).join('')}${rest.map(one).join('')}</svg>`}
+
+// ---- Rigs
+function rigArt(id){const R=RIGS[id],gap=70,H=R.parts.length*gap+34;const X=62;let o='',end=R.parts.length*gap-6;
+ const st='stroke="var(--steel)" stroke-width="4.5" fill="none" stroke-linecap="round"';
+ const G={line:y=>`<path d="M${X-5} ${y-9}l10 6m-10 2l10 6" stroke="var(--lineA)" stroke-width="2"/>`,
+ bobber:y=>`<path d="M${X-17} ${y}a17 17 0 0 1 34 0z" fill="var(--red)"/><path d="M${X-17} ${y}a17 17 0 0 0 34 0z" fill="#fff" stroke="#9aa" /><rect x="${X-3}" y="${y-25}" width="6" height="9" fill="var(--red)"/>`,
+ shot:y=>`<circle cx="${X}" cy="${y}" r="7" fill="var(--steel)"/>`,egg:y=>`<ellipse cx="${X}" cy="${y}" rx="11" ry="18" fill="var(--steel)"/><ellipse cx="${X-4}" cy="${y-5}" rx="2.5" ry="6" fill="#fff" opacity=".5"/>`,
+ bead:y=>`<circle cx="${X}" cy="${y}" r="7" fill="var(--red)"/>`,swivel:y=>`<g ${st}><circle cx="${X}" cy="${y-13}" r="6"/><circle cx="${X}" cy="${y+13}" r="6"/></g><rect x="${X-5}" y="${y-7}" width="10" height="14" rx="4" fill="var(--steel)"/>`,
+ hook:y=>`<g ${st}><circle cx="${X}" cy="${y-20}" r="5"/><path d="M${X} ${y-15}V${y+10}C${X} ${y+28} ${X-24} ${y+26} ${X-22} ${y+6}L${X-15} ${y+13}"/></g>`,
+ worm:y=>`<path d="M${X-22} ${y-6}q-12 12 2 18t6 14" stroke="#c0726a" stroke-width="8" fill="none" stroke-linecap="round"/>`,
+ arm:y=>`<path d="M${X} ${y}H${X-26}" stroke="var(--lineA)" stroke-width="2.5"/><g ${st}><path d="M${X-26} ${y}h-10C${X-54} ${y} ${X-52} ${y+22} ${X-36} ${y+18}"/></g>`,
+ bank:y=>`<path d="M${X-4} ${y-16}h8l8 26a12 10 0 0 1-24 0z" fill="var(--steel)"/>`,bullet:y=>`<path d="M${X} ${y-18}C${X+12} ${y-4} ${X+11} ${y+10} ${X+11} ${y+14}H${X-11}C${X-11} ${y+10} ${X-12} ${y-4} ${X} ${y-18}Z" fill="var(--steel)"/>`,
+ plastic:y=>`<path d="M${X} ${y-24}C${X+9} ${y-8} ${X-8} ${y+6} ${X} ${y+18}q6 10 -10 14" stroke="#5f8a3a" stroke-width="11" fill="none" stroke-linecap="round"/>`,
+ jig:y=>`<circle cx="${X}" cy="${y-8}" r="11" fill="var(--red)"/><circle cx="${X-4}" cy="${y-10}" r="3" fill="#fff"/><g ${st}><path d="M${X} ${y+3}V${y+18}C${X} ${y+32} ${X-22} ${y+30} ${X-20} ${y+14}"/></g>`,
+ spoon:y=>`<path d="M${X} ${y-24}C${X+18} ${y-6} ${X+14} ${y+22} ${X} ${y+24}C${X-14} ${y+22} ${X-18} ${y-6} ${X} ${y-24}Z" fill="var(--red)"/><path d="M${X-7} ${y-10}Q${X+6} ${y} ${X-6} ${y+14}" stroke="#fff" stroke-width="7" fill="none"/>`};
+ R.parts.forEach((p,k)=>{const y=36+k*gap;o+=G[p[0]](y)+`<path d="M${X+24} ${y}h20" stroke="var(--mute)" stroke-width="1.5"/>`});
+ return `<div class="rig"><svg viewBox="0 0 110 ${H}" width="110" height="${H}" aria-hidden="true"><path d="M${X} 0V${36+(R.parts.length-1)*gap-22}" stroke="var(--lineA)" stroke-width="2.5"/>${o}</svg><ol>${R.parts.map(p=>`<li><b>${p[1]}</b>${p[2]?`<span>${p[2]}</span>`:''}</li>`).join('')}</ol></div>`}
+
+// ---- Where to stand, seen from above. Red rings mark where to cast.
+function placeArt(k){const T=(x,y,t,c='#fff',a='middle')=>`<text x="${x}" y="${y}" fill="${c}" text-anchor="${a}">${t}</text>`;
+ const ring=(x,y,n)=>`<g><circle cx="${x}" cy="${y}" r="15" fill="none" stroke="#fff" stroke-width="7"/><circle cx="${x}" cy="${y}" r="15" fill="#e8392b"/>${T(x,y+5.5,n)}</g>`;
+ const you=(x,y)=>`<circle cx="${x}" cy="${y}" r="9" fill="#10262b" stroke="#fff" stroke-width="3"/>${T(x,y+27,'You','#10262b')}`;
+ const sand='#dcc48c',grass='#7fa65a',deep='#0b5566',mid='#1f7f8d',sh='#58aeb2';
+ const A={
+ surf:`<rect width="480" height="300" fill="${deep}"/><path d="M0 96C120 80 180 100 230 92L230 150C160 160 80 146 0 156ZM300 92C360 82 420 100 480 90V150C420 158 360 148 300 152Z" fill="${sh}"/><path d="M0 100C110 88 180 106 228 98M302 98C360 90 420 104 480 96" stroke="#fff" stroke-width="7" fill="none"/><path d="M0 156C80 146 160 160 230 150H300C360 148 420 158 480 150V210H0Z" fill="${mid}"/><path d="M0 214C120 200 240 226 480 206V300H0Z" fill="${sand}"/><path d="M0 214C120 200 240 226 480 206" stroke="#fff" stroke-width="9" fill="none"/>${T(115,132,'Sandbar','#08323b')}${T(400,132,'Sandbar','#08323b')}${T(265,36,'Rip current: fish the edges, never wade')}<path d="M265 128V56M255 68L265 52L275 68" stroke="#fff" stroke-width="4" fill="none"/>${ring(120,184,1)}${ring(222,164,2)}${ring(360,184,3)}${you(180,250)}`,
+ pier:`<rect width="480" height="300" fill="${deep}"/><path d="M0 230C120 214 300 238 480 222V300H0Z" fill="${sand}"/><path d="M0 230C120 214 300 238 480 222" stroke="#fff" stroke-width="8" fill="none"/><path d="M272 40H304V270H272Z" fill="#062e38" opacity=".55"/><path d="M212 24H262V276H212Z" fill="#a98458"/><path d="M212 50h50M212 80h50M212 110h50M212 140h50M212 170h50M212 200h50M212 230h50" stroke="#7d5d39" stroke-width="3"/>${T(346,128,'Shadow line','#fff','start')}<path d="M340 124H306" stroke="#fff" stroke-width="2"/>${ring(196,90,1)}${ring(290,70,2)}${ring(160,196,3)}<circle cx="237" cy="96" r="9" fill="#10262b" stroke="#fff" stroke-width="3"/>${T(237,130,'You','#10262b')}`,
+ bay:`<rect width="480" height="300" fill="${sh}"/><path d="M0 60C140 40 260 110 480 70V150C300 190 160 120 0 140Z" fill="${deep}"/><path d="M0 238C140 216 300 250 480 226V300H0Z" fill="${sand}"/><path d="M360 300C350 250 380 210 372 176H410C420 220 396 250 410 300Z" fill="${mid}"/>${T(120,102,'Deeper channel')}<g stroke="#3f7a4a" stroke-width="5">${[...Array(12)].map((_,i)=>`<path d="M${60+i*12} ${204-i%3*8}q5 -12 0 -22"/>`).join('')}</g>${T(120,226,'Grass bed','#08323b')}${ring(255,146,1)}${ring(212,190,2)}${ring(390,166,3)}${you(300,254)}`,
+ pond:`<rect width="480" height="300" fill="${grass}"/><path d="M50 150C40 60 160 30 260 44C380 40 450 90 436 160C430 240 320 262 230 252C120 256 60 230 50 150Z" fill="${mid}"/><path d="M130 150C130 100 210 90 260 96C330 96 370 120 360 160C350 200 280 206 230 200C170 204 130 190 130 150Z" fill="${deep}"/><g fill="#3f7a3a">${[[92,120],[112,104],[88,146],[116,132],[104,164]].map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="12"/>`).join('')}</g><path d="M330 20H366V96H330Z" fill="#a98458"/>${T(348,14,'Dock','#10262b')}${T(92,196,'Lily pads')}${T(250,152,'Deeper')}${ring(146,116,1)}${ring(382,88,2)}${ring(392,196,3)}${you(222,266)}`,
+ lake:`<rect width="480" height="300" fill="${deep}"/><path d="M0 206C80 190 150 216 200 176C214 130 250 130 262 176C300 220 400 196 480 206V300H0Z" fill="${sh}"/><path d="M0 236C80 224 160 242 210 206C222 160 240 160 250 206C300 246 400 228 480 238V300H0Z" fill="${grass}"/><path d="M84 130H112V250H84Z" fill="#a98458"/><path d="M400 300C396 270 408 250 404 226H424C430 250 416 270 424 300Z" fill="${mid}"/>${T(230,256,'Point','#10262b')}${T(240,60,'Drop-off to deep water')}${T(440,276,'Creek','#10262b')}${ring(134,142,1)}${ring(230,132,2)}${ring(412,190,3)}${you(300,250)}`,
+ river:`<rect width="480" height="300" fill="${grass}"/><path d="M0 70C140 40 220 160 480 60V200C260 290 160 180 0 220Z" fill="${mid}"/><path d="M0 104C140 80 220 200 480 96V150C240 244 150 134 0 160Z" fill="${sh}"/><path d="M40 132q20 -8 40 0M110 142q20 0 36 10M330 160q20 -4 36 -12M410 130q16 -6 30 -12" stroke="#fff" stroke-width="4" fill="none"/>${T(90,122,'Fast water','#08323b')}<path d="M214 150C222 130 250 132 254 152C254 172 214 174 214 150Z" fill="#6f7676"/>${T(234,124,'Rock')}${ring(150,186,1)}${ring(280,160,2)}${ring(300,222,3)}${you(200,252)}`};
+ return `<svg class="place" viewBox="0 0 480 300" role="img" aria-label="Where to cast at a ${KINDS[k].n.toLowerCase()}, seen from above">${A[k]}</svg>`}
+
+// ---- Rig drawing that grows one piece at a time. k = pieces shown, the newest is highlighted.
+function learnArt(id,k){const L=LEARN[id],X=120,G=76,top=54,n=L.length,H=top+Math.max(k,3)*G+6,Y=i=>top+22+i*G;
+ const st='stroke="var(--steel)" stroke-width="5" fill="none" stroke-linecap="round"',hk=(x,y,s=1)=>`<g ${st}><circle cx="${x}" cy="${y-22*s}" r="6"/><path d="M${x} ${y-16*s}V${y+12*s}C${x} ${y+32*s} ${x-28*s} ${y+30*s} ${x-26*s} ${y+6*s}L${x-17*s} ${y+14*s}"/></g>`;
+ const D={main:()=>'',leader:()=>'',bobber:y=>`<path d="M${X-22} ${y}a22 22 0 0 1 44 0z" fill="var(--red)"/><path d="M${X-22} ${y}a22 22 0 0 0 44 0z" fill="#fff" stroke="#8fa3a6" stroke-width="1.5"/><rect x="${X-4}" y="${y-32}" width="8" height="12" rx="2" fill="var(--red)"/><path d="M${X-13} ${y-7}a14 14 0 0 1 9-8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+ shot:y=>`<circle cx="${X}" cy="${y}" r="9" fill="var(--steel)"/><path d="M${X} ${y-9}v18" stroke="var(--panel)" stroke-width="2"/>`,
+ egg:y=>`<ellipse cx="${X}" cy="${y}" rx="15" ry="24" fill="var(--steel)"/><ellipse cx="${X-5}" cy="${y-7}" rx="3.5" ry="9" fill="#fff" opacity=".45"/><path d="M${X-5} ${y-23}h10M${X-5} ${y+23}h10" stroke="var(--ink)" stroke-width="3"/>`,
+ bead:y=>`<circle cx="${X}" cy="${y}" r="9" fill="var(--red)"/><circle cx="${X-3}" cy="${y-3}" r="2.5" fill="#fff" opacity=".7"/>`,
+ swivel:y=>`<g ${st}><circle cx="${X}" cy="${y-19}" r="8"/><circle cx="${X}" cy="${y+19}" r="8"/></g><rect x="${X-7}" y="${y-11}" width="14" height="22" rx="6" fill="var(--steel)"/>`,
+ wire:y=>`<path d="M${X} ${y-30}V${y+34}" stroke="var(--steel)" stroke-width="5" stroke-dasharray="4 2"/><g ${st}><circle cx="${X}" cy="${y-32}" r="6"/></g>`,
+ hook:y=>hk(X,y),bait:y=>`<path d="M${X-24} ${y-44}q-22 14 -8 30q14 14 2 30" stroke="#b9695f" stroke-width="12" fill="none" stroke-linecap="round"/>`,
+ arm:y=>`<path d="M${X} ${y}H${X-34}" stroke="var(--lineA)" stroke-width="3.5"/><g ${st}><circle cx="${X-40}" cy="${y}" r="5"/><path d="M${X-46} ${y}h-12C${X-82} ${y} ${X-80} ${y+28} ${X-58} ${y+24}"/></g>`,
+ bank:y=>`<g ${st}><circle cx="${X}" cy="${y-20}" r="5"/></g><path d="M${X-6} ${y-14}h12l10 34a16 12 0 0 1-32 0z" fill="var(--steel)"/>`,
+ bullet:y=>`<path d="M${X} ${y-24}C${X+16} ${y-6} ${X+15} ${y+14} ${X+15} ${y+18}H${X-15}C${X-15} ${y+14} ${X-16} ${y-6} ${X} ${y-24}Z" fill="var(--steel)"/>`,
+ plastic:y=>`<path d="M${X} ${y-46}C${X+14} ${y-26} ${X-10} ${y-6} ${X} ${y+12}q8 14 -14 20" stroke="#5f8a3a" stroke-width="15" fill="none" stroke-linecap="round"/>`,
+ jig:y=>hk(X,y+14,.95)+`<circle cx="${X}" cy="${y-2}" r="15" fill="var(--red)"/><circle cx="${X-5}" cy="${y-5}" r="4.5" fill="#fff"/><circle cx="${X-5}" cy="${y-5}" r="2.2" fill="#111"/>`,
+ spoon:y=>`<path d="M${X} ${y-32}C${X+22} ${y-8} ${X+18} ${y+26} ${X} ${y+28}C${X-18} ${y+26} ${X-22} ${y-8} ${X} ${y-32}Z" fill="#c3d0d4" stroke="var(--steel)" stroke-width="2.5"/><path d="M${X-6} ${y-16}Q${X-13} ${y+4} ${X-6} ${y+18}" stroke="#fff" stroke-width="5" fill="none"/><g ${st}><path d="M${X} ${y+28}v8c0 12 -16 10 -14 0"/></g>`,
+ snap:y=>`<g ${st}><circle cx="${X}" cy="${y-20}" r="6"/><path d="M${X-7} ${y-12}V${y+14}a7 7 0 0 0 14 0V${y-12}z" stroke-width="3.5"/></g>`,
+ jerk:y=>`<path d="M${X} ${y-38}C${X+19} ${y-20} ${X+14} ${y+18} ${X} ${y+34}C${X-14} ${y+18} ${X-19} ${y-20} ${X} ${y-38}Z" fill="#cfe0e2" stroke="var(--steel)" stroke-width="2"/><path d="M${X} ${y-38}C${X+19} ${y-20} ${X+14} ${y+18} ${X} ${y+34}Z" fill="#3f8a8f"/><circle cx="${X-6}" cy="${y-20}" r="4" fill="#fff"/><circle cx="${X-6}" cy="${y-20}" r="2" fill="#111"/><g ${st} stroke-width="3"><path d="M${X-14} ${y-2}h-9q-10 2 -6 12M${X-9} ${y+22}h-10q-10 2 -6 12"/></g>`};
+ let o='',y0=top-20,lead=false;const li=L.findIndex(p=>p[0]=='leader');
+ L.slice(0,k).forEach(([p],i)=>{const y=Y(i),on=i==k-1,ld=li>=0&&i>=li,last=i==n-1;const attached=p=='bait'||p=='plastic';
+  if(!attached)o+=`<path d="M${X} ${y0}V${p=='main'||p=='leader'?y+G/2:p=='arm'?y+2:y-(['egg','bead','bobber','shot','bullet'].includes(p)?-G/2:18)}" stroke="${ld?'var(--lead)':'var(--lineA)'}" stroke-width="${ld?4:5}"/>`;
+  o+=`<g class="${on?'pop':''}">${on&&p!='main'&&p!='leader'?`<circle cx="${p=='arm'?X-46:p=='bait'?X-24:X-(p=='hook'||p=='jig'?8:0)}" cy="${p=='bait'?y-14:y}" r="37" fill="var(--glow)"/>`:''}${D[p](y)}</g>`;
+  if(!attached)y0=p=='main'||p=='leader'?y+G/2:p=='swivel'||p=='snap'||p=='wire'?y+27:p=='arm'?y:['egg','bead','bobber','shot','bullet'].includes(p)?y+G/2:y;
+  o+=`<text x="196" y="${y+5}" class="${on?'on':''}">${p=='main'?'Main line':PART[p][0]}</text><path d="M${p=='main'||p=='leader'?X+8:X+42} ${y}H190" stroke="var(--mute)" stroke-width="1.5"/>`});
+ return `<svg class="learn" viewBox="0 0 390 ${H}" role="img" aria-label="${RIGS[id].n}, ${k} of ${n} pieces shown"><path d="M8 4L${X} ${top-22}" stroke="var(--steel)" stroke-width="7" stroke-linecap="round"/><circle cx="${X}" cy="${top-20}" r="6" fill="none" stroke="var(--steel)" stroke-width="3.5"/><text x="142" y="26" class="soft">Tip of your rod</text>${o}</svg>`}
