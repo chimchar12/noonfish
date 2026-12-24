@@ -39,3 +39,6 @@ Start the site on port 4199 with `PORT=4199 node build/serve.js`, then run these
 - `shot2.js`: main check of plans, tides, closed areas and legal size
 - `shot3.js`, `shot4.js`: the detailed map
 - `look.js`, `look2.js`: pictures of every screen. `SITE=https://chimchar12.github.io/first-cast/ node look2.js ...` checks the live site
+- `ux.js`: late in the day, shared links, near me, calendar, and no signal
+
+`icons.js` makes the phone app icons.

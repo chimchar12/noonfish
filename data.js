@@ -158,8 +158,10 @@ const cool=p=>Math.max(p.lon<-104&&p.lon>-117?5:0,...HIGH.map(h=>h[3]*Math.exp(-
 // Typical surface water temperature in °F. A rough estimate from latitude and date, not a reading.
 let TEMPS=[];
 const seaTemp=p=>{if(!KINDS[p.kind]||KINDS[p.kind].w!='s')return null;let m=.9,b=null;for(const t of TEMPS){const q=Math.hypot(t[1]-p.lat,(t[2]-p.lon)*Math.cos(p.lat/57.3));if(q<m){m=q;b=t}}return b};
+// Deep lakes that stay open all winter
+const OPEN=/tahoe|crater lake|lake chelan|pyramid lake|pend oreille|lake (michigan|ontario|superior|huron|mead|powell|mohave|havasu)|flathead lake/i;
 function waterTemp(p,d){const st=p.id!=null||p.sea?seaTemp(p):null;if(st)return st[3][d.getMonth()];
- if(KINDS[p.kind].w=='f'){return clamp(77-1.25*(p.lat-25)-cool(p)+(8+(p.lat-25)*.8)*swing(d,208),33,90)}
+ if(KINDS[p.kind].w=='f'){return clamp(77-1.25*(p.lat-25)-cool(p)+(8+(p.lat-25)*.8)*swing(d,208),OPEN.test(p.name||'')?41:33,90)}
  if(p.coast=='pac')return 62-(p.lat-33)*.85+4*swing(d,230);
  if(p.coast=='gulf')return 75+10*swing(d,222);
  return clamp(79-(p.lat-26)*1.6+Math.min(16,4+(p.lat-26)*.75)*swing(d,226),34,88)}
