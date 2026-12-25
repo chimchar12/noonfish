@@ -97,4 +97,3 @@ const GEN='No minimum size. Up to 10 a day.';
 const LAW={halibut:{min:22,t:'At least 22 inches. Up to 5 a day.'},calico:{min:14,t:'At least 14 inches. Up to 5 a day, counting calico and sand bass together.'},sandbass:{min:14,t:'At least 14 inches. Up to 5 a day, counting calico and sand bass together.'},
 bonito:{min:24,soft:5,t:'At least 24 inches to the fork of the tail, or 5 pounds. Up to 10 a day, and up to 5 of those may be smaller.'},leopard:{min:36,t:'At least 36 inches. Up to 3 a day.'},
 surfperch:{t:'No minimum size. Up to 10 a day of this kind, 20 surfperch in total.'},walleyeperch:{t:'No minimum size. Up to 10 a day of this kind, 20 surfperch in total.'},corbina:{t:GEN},yellowfin:{t:GEN},jacksmelt:{t:'No minimum size and no daily limit.'},mackerel:{t:'No minimum size and no daily limit.'}};
-const lawOf=(p,f)=>p.coast=='pac'&&p.lat<34.45&&KINDS[p.kind].w=='s'?LAW[f.id]:null;
