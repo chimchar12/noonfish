@@ -61,7 +61,7 @@ const title=p=>p.name||`${KINDS[p.kind].n}${p.near?' near '+p.near:''}`;
 const where=p=>p.id!=null?p.near:p.near&&p.name?'Near '+p.near+', '+p.st:p.state;
 const frozen=p=>KINDS[p.kind].w=='f'&&waterTemp(p,at())<=36;
 const buyList=f=>{const o=KITS[f.kit].buy.map(b=>[...b]);for(const b of o){if(b[0]=='hook'&&f.hook)b[2]=f.hook+'s, 1 pack';if(b[0]=='bait'&&f.bait)b[2]=f.bait}return[...o,...TOOLS.map(t=>[...t])]};
-const mayLic=p=>p.st=='CA'&&p.kind=='pier'?'No fishing license is needed on a public ocean pier in California. Every other rule still applies, and the rocks beside a pier may not count.':p.st=='CA'?'Anyone 16 or older needs a California fishing license here. Buy it on your phone before you go. Public ocean piers are the exception.':`You will probably need a ${p.state} fishing license. Ages and exemptions vary, so check first.`;
+const mayLic=p=>p.st=='CA'&&p.kind=='pier'?'No fishing license is needed on a public ocean pier in California. Every other rule still applies, and the rocks beside a pier may not count.':p.st=='CA'?'Anyone 16 or older needs a California fishing license here. Buy it on your phone before you go. Public ocean piers are the exception.':`You will probably need ${/^[AIO]/.test(p.state)?'an':'a'} ${p.state} fishing license. Ages and exemptions vary, so check first.`;
 const badge=l=>`<span class="lv l${l}">${['Out of season','Slow','In season'][l]}</span>`;
 const months=f=>MON.map((m,i)=>{const l=level(f,S.spot,new Date(at().getFullYear(),i,15));return`<i class="s${l}${isBest(f,i)?' pk':''}${i==at().getMonth()?' now':''}" title="${m}: ${['out of season','slow','in season'][l]}${isBest(f,i)?', best':''}">${m[0]}</i>`}).join('');
 const isBest=(f,i)=>isSo(S.spot)&&NOTES[f.id]?.best?.[i]=='1';

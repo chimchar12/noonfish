@@ -42,6 +42,7 @@ Start the site on port 4199 with `PORT=4199 node build/serve.js`, then run these
 - `water2.js`, `lake.js`: the home page, bite chart, maps and a freshwater plan, light and dark
 - `bite.js`: the bite lesson, the practice round and every step at the water
 - `log.js`: the catch log and switching fish in the bite lesson
+- `slow.js`: how long the live site takes on a slow phone connection
 - `search.js`: picking a search suggestion
 - `access.js`: warnings for basins and private ponds
 - `ios.js`: every step at iPhone size in the Safari engine, plus an accessibility check (install steps are at the top of the file)

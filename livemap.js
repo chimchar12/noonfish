@@ -1,10 +1,10 @@
 // The detailed map: OpenStreetMap streets and water for the whole US (OpenFreeMap), USGS photos, and our own fishing layers.
 // Resolves to null when the map tiles cannot be reached, so the page keeps the simple drawn map.
+// Start these downloads right away, next to the page's own data, so a slow connection waits once instead of twice
+const liveParts=(()=>{const TJ='https://tiles.openfreemap.org/planet',c=new AbortController(),t=setTimeout(()=>c.abort(),15000),p=Promise.all([fetch(TJ,{signal:c.signal}).then(r=>{clearTimeout(t);if(!r.ok)throw 0}),new Promise((ok,no)=>{const l=document.createElement('link');l.rel='stylesheet';l.href='lib/maplibre-gl.css';document.head.append(l);const s=document.createElement('script');s.src='lib/maplibre-gl.js';s.onload=ok;s.onerror=no;document.head.append(s)})]);p.catch(()=>{});return p})();
 async function LiveMap(box,base,onTap,SC,LY){
  const TJ='https://tiles.openfreemap.org/planet';
- try{const c=new AbortController(),t=setTimeout(()=>c.abort(),6000),r=await fetch(TJ,{signal:c.signal});clearTimeout(t);if(!r.ok)return null;
-  const l=document.createElement('link');l.rel='stylesheet';l.href='lib/maplibre-gl.css';document.head.append(l);
-  await new Promise((ok,no)=>{const s=document.createElement('script');s.src='lib/maplibre-gl.js';s.onload=ok;s.onerror=no;document.head.append(s)})}catch{return null}
+ try{await liveParts}catch{return null}
  if(!window.maplibregl)return null;
  const C=(t,g,p)=>({type:'Feature',properties:p,geometry:{type:t,coordinates:g}}),pair=f=>{const o=[];for(let i=0;i<f.length;i+=2)o.push([f[i],f[i+1]]);return o},FC=f=>({type:'FeatureCollection',features:f});
  const shut=r=>{const p=pair(r),a=p[0],b=p[p.length-1];if(a[0]!=b[0]||a[1]!=b[1])p.push(a);return p};

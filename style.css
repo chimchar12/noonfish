@@ -1,3 +1,4 @@
+@font-face{font-family:"Instrument Sans";font-weight:400 700;font-display:swap;src:url(lib/instrument-sans.woff2) format("woff2")}
 /* Clear Water: water carries the information (deeper blue, likelier bite). One red float marks the next step.
    Dark mode uses the Deep Light greens: the brighter the water, the likelier the bite. */
 :root{color-scheme:light dark;--bg:light-dark(#fbfcfb,#07100f);--panel:light-dark(#fff,#10211e);--tint:light-dark(#edf5f3,#132b26);--ink:light-dark(#06232f,#f5eedf);--soft:light-dark(#4b636c,#a9c4b6);--mute:light-dark(#b4cbce,#3d5f54);--line:light-dark(#dbe6e5,#21403a);--teal:light-dark(#0f6e97,#f3d9a0);--deep:light-dark(#0a4468,#050b0a);--red:#ff4a1c;--steel:light-dark(#55676e,#a9bdb6);--lineA:light-dark(#2a90b0,#dcefe4);--lead:light-dark(#b8791f,#f3d9a0);--glow:light-dark(#f3ede1,#2d3f2c);--night:light-dark(#dfe7e8,#081412);--m-no:light-dark(#8f3a2b,#ff9d86);--m-near:light-dark(#8a5cc2,#b795ea);--lineB:light-dark(#ff4a1c,#ff7a50);
@@ -224,3 +225,5 @@ select{appearance:none;-webkit-appearance:none;padding-right:34px;background:var
 .logf{display:grid;gap:16px;max-width:560px}.kept button{flex:1;min-height:48px}.phot{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.phot .cph{width:96px;height:96px;object-fit:cover;border-radius:16px;display:block}.shot{position:relative;display:inline-grid;align-content:center;cursor:pointer}.shot input{position:absolute;inset:0;opacity:0;padding:0;min-height:0;cursor:pointer}.shot:focus-within{outline:3px solid var(--red);outline-offset:2px}.logb{display:flex;flex-wrap:wrap;gap:10px}.fishon a.ghost{text-decoration:none;color:var(--ink)}
 @media(max-width:480px){.catches button{grid-template-columns:108px 1fr;gap:13px}.logt{grid-template-columns:auto auto}.logt div:nth-child(3){grid-column:1/-1}}
 .logf .fields{order:0;margin:0}.cnone img.fish{width:min(300px,80%);margin:6px 0 4px;filter:drop-shadow(0 10px 10px #0b2a3133)}
+.logk{display:flex;flex-wrap:wrap;gap:10px}.lim{margin-top:20px}
+.shot{font-size:16px}
