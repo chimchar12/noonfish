@@ -1,0 +1,7 @@
+// node search.js <out> <chrome> : picking a suggestion keeps its name in the box and selects the spot
+const pp=require('puppeteer-core');const[,,O,X]=process.argv,B=process.env.SITE||`http://localhost:${process.env.PORT||4199}/`,W=n=>new Promise(r=>setTimeout(r,n));
+(async()=>{const b=await pp.launch({executablePath:X,args:['--no-sandbox','--enable-unsafe-swiftshader']});
+await Promise.all([390,1280].map(async w=>{const cx=await b.createBrowserContext(),p=await cx.newPage();p.on('pageerror',e=>console.log(w,'ERROR',e.message));await p.setViewport({width:w,height:800,hasTouch:w<800,isMobile:w<800});
+try{await p.goto(B+'#map');await p.waitForFunction(()=>document.querySelector('#load').hidden,{timeout:30000});await W(500);
+const go=async(t,how)=>{await p.click('#q');await W(80);await p.keyboard.type(t);await W(250);const top=await p.$eval('#res',e=>e.innerText.replace(/\n/g,' / ').slice(0,60));if(how=='enter')await p.keyboard.press('Enter');else if(w<800)await p.tap('#res button');else await p.click('#res button');await W(900);console.log(w,how,JSON.stringify(t),'| first:',top,'| box:',await p.$eval('#q',e=>e.value),'| list open:',await p.$eval('#res',e=>!!e.innerHTML),'| card:',(await p.$eval('#card',e=>e.innerText)).split('\n')[0],'| msg:',await p.$eval('#msg',e=>e.hidden?'':e.textContent))};
+await go('bolsa','click');await p.screenshot({path:`${O}/search-${w}.png`});await go('Huntington City','enter');await go('Fresno','click');await go('Lake Tahoe','click')}catch(e){console.log(w,'FAIL',e.message.slice(0,200))}}));await b.close()})()
