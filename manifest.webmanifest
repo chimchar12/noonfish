@@ -1,6 +1,6 @@
 {
- "name": "First Cast",
- "short_name": "First Cast",
+ "name": "Noonfish",
+ "short_name": "Noonfish",
  "description": "Fishing trip planner for beginners",
  "start_url": "./",
  "scope": "./",

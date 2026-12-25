@@ -1,4 +1,4 @@
-# First Cast
+# Noonfish
 
 A fishing trip planner for complete beginners. Prototype.
 
