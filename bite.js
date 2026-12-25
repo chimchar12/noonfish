@@ -10,7 +10,7 @@ perch:['under','Fast little pecks.','The bobber goes under, or moves off.','Peck
 walleyeperch:['under','Fast little pecks.','The float is pulled under and stays there.','Pecks: wait','Float stays under'],
 jacksmelt:['dart','Quick dips that pop back up.','The float darts sideways, or stays under.','Quick dips: wait','Float darts away'],
 mackerel:['under',0,'The float shoots under. It happens fast.','','Float shoots under'],
-largemouth:['thump','One light tap. Stop moving the worm and reel in the slack.','A second tap, a heavy feeling, or your line swimming sideways.','One tap: hold still','Weight, or line moving'],
+largemouth:['thump','One light tap. Stop moving the worm and reel in the slack.','A second tap, a heavy feeling, your line swimming sideways, or your line going slack.','One tap: hold still','Weight, or line moving'],
 smallmouth:['thump',0,'A sharp thump, or your line moving off.','','A sharp thump'],
 walleye:['tick',0,'A soft tick, or the jig suddenly feels heavy.','','A tick, or it feels heavy'],
 pike:['slam',0,'A hard slam that nearly stops the reel.','','A hard slam'],

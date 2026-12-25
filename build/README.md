@@ -43,6 +43,7 @@ Start the site on port 4199 with `PORT=4199 node build/serve.js`, then run these
 - `bite.js`: the bite lesson, the practice round and every step at the water
 - `log.js`: the catch log and switching fish in the bite lesson
 - `slow.js`: how long the live site takes on a slow phone connection
+- `sweep.js`: every fish at 80 place and date pairs, every tab and step, looking for broken text
 - `search.js`: picking a search suggestion
 - `access.js`: warnings for basins and private ponds
 - `ios.js`: every step at iPhone size in the Safari engine, plus an accessibility check (install steps are at the top of the file)
