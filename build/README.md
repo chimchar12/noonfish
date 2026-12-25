@@ -40,6 +40,7 @@ Start the site on port 4199 with `PORT=4199 node build/serve.js`, then run these
 - `shot3.js`, `shot4.js`: the detailed map
 - `look.js`, `look2.js`: pictures of every screen. `SITE=https://chimchar12.github.io/first-cast/ node look2.js ...` checks the live site
 - `water2.js`, `lake.js`: the home page, bite chart, maps and a freshwater plan, light and dark
+- `bite.js`: the bite lesson, the practice round and every step at the water
 - `ux.js`: late in the day, shared links, near me, calendar, and no signal
 
 `water.js` draws the water light, the sand and the phone app icons.
