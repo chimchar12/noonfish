@@ -70,7 +70,7 @@ async function LiveMap(box,base,onTap,SC,LY){
   const name=(sl,ok)=>{let d=1e9,n='';for(const f of m.querySourceFeatures('omt',{sourceLayer:sl})){const nm=f.properties['name:en']||f.properties.name;if(!nm||f.properties.class=='ocean')continue;const k=ok(f);if(k<d){d=k;n=nm}}return n};
   if(w&&w.properties.class!='river'){const G=w.geometry,P=G.type=='Polygon'?[G.coordinates]:G.coordinates,own=P.find(p=>pip(p[0],lon,lat))||P[0],n=name('water_name',f=>{const c=f.geometry.coordinates,a=near(c,lon,lat);const one=typeof c[0]=='number'?c:typeof c[0][0]=='number'?c[c.length>>1]:c[0][0];return pip(own[0],one[0],one[1])?a*.01:a<Math.max(.5,Math.sqrt(area(own[0],lat))*1.4)?a:1e9});return{...i,lon,lat,name:n,kind:area(own[0],lat)>.12?'lake':'pond'}}
   if(w||r){const n=name('waterway',f=>{const a=near(f.geometry.coordinates,lon,lat);return a<.6?a:1e9});return{...i,lon,lat,name:n||'Unnamed '+(r&&r.properties.class=='stream'?'creek':'river'),kind:'river'}}
-  return{err:'That is land. Tap blue water, or one of the dots.'}}
+  return{err:m.areTilesLoaded()?'That is land. Tap blue water, or one of the dots.':'The map is still loading here. Give it a second, then tap again.'}}
  m.on('click',e=>onTap(locate(e.lngLat.lng,e.lngLat.lat,e.point)));
  cv.addEventListener('keydown',e=>{if(e.key=='Enter'){const c=m.getCenter();onTap(locate(c.lng,c.lat,m.project(c)))}});
  const Z=k=>Math.log2(k*1000/512),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;

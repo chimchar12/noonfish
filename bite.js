@@ -23,8 +23,8 @@ bonito:['slam',0,'A sudden smash while you are reeling fast.','','A sudden smash
 starry:['tug','One slow tug.','A heavy weight that pulls back.','One tug: wait','Weight that pulls back'],
 sheepshead:['tick','Tiny taps. It is picking at the bait.','Raise the rod tip slowly. It feels heavy, or the line goes slack.','Tiny taps: wait','It feels heavy'],
 corbina:['run','A light tap or two. It is mouthing the bait.','A steady pull, or the line running off down the beach.','Light taps: wait','A steady pull or a run'],
-carp:['load','Small taps and twitches.','The line tightens steadily, or starts leaving the reel.','Twitches: wait','Line pulls tight'],
-pompano:['slam',0,'The rod tip slams down. If the line then goes slack, reel fast until you feel weight.','','Rod tip slams down'],
+carp:['load','Small taps and twitches.','The line tightens steadily, starts leaving the reel, or suddenly goes slack.','Twitches: wait','Line pulls tight or goes slack'],
+pompano:['slam',0,'The rod tip slams down, or springs straight as the line goes slack. That slack is a fish swimming at you, so reel fast.','','Tip slams down, or line goes slack'],
 leopard:['load','A few slow nudges.','The rod bends slowly, or line starts to leave the reel.','Nudges: wait','Rod stays bent'],
 surfperch:TAPS,redtail:TAPS,yellowfin:TAPS,whiting:TAPS,croaker:TAPS,scup:TAPS,catfish:LOADS,striper:LOADS,bluefish:LOADS,reddrum:LOADS};
 // what your hands do: heading, how, one word for the practice button, short form
@@ -58,11 +58,11 @@ function pose(kind,bob,surf,lure,ph,u,t){
  if(ph=='do'){l=ez(u/.35);b=Math.max(b,.6*l+.06*Math.sin(u*9))}
  return{b:clamp(b,0,1),l}}
 function frame(o,bob,w){
- const wave=(y,a,s)=>{let d=`M0 ${y}`;for(let x=0;x<=400;x+=20)d+=`L${x} ${(y+a*Math.sin(x/38+w*s)).toFixed(1)}`;return d};
- if(bob){const X=210+o.x,Y=112+o.y,top=wave(114,2.5,1.5)+'V230H0Z';
+ const wave=(y,a,s)=>{let d=`M-100 ${y}`;for(let x=-100;x<=500;x+=20)d+=`L${x} ${(y+a*Math.sin(x/38+w*s)).toFixed(1)}`;return d};
+ if(bob){const X=210+o.x,Y=112+o.y,top=wave(114,2.5,1.5)+'V330H-100Z';
   return`<path d="M-5 ${20-o.l*30}Q${X-90} ${(1-o.l)*58+18} ${X} ${Y-22}" fill="none" stroke="var(--ink)" stroke-width="2"/><g transform="translate(${X.toFixed(1)} ${Y.toFixed(1)}) rotate(${o.r.toFixed(1)})"><path d="M0-40V34" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/><circle r="23" fill="#fff"/><path d="M-23 0a23 23 0 0 1 46 0Z" fill="#ff4a1c"/><circle r="23" fill="none" stroke="#06232f55" stroke-width="1.5"/></g><path d="${top}" fill="var(--sea)" opacity=".56"/><path d="${wave(114,2.5,1.5)}" fill="none" stroke="#fff" stroke-width="2.5" opacity=".8"/>`}
  const tx=262+o.b*26-o.l*52,ty=58+o.b*92-o.l*44,cx=172-o.l*42,cy=88-o.l*26-o.b*16,sag=(1-Math.min(1,o.b*2.2+o.l))*26;
- return`<path d="${wave(188,3,1.4)}V230H0Z" fill="var(--sea)" opacity=".85"/><path d="M${tx} ${ty}Q${(tx+372)/2} ${(ty+190)/2+sag} 372 190" fill="none" stroke="var(--ink)" stroke-width="1.8"/><ellipse cx="372" cy="190" rx="13" ry="3.5" fill="none" stroke="#fff" stroke-width="2"/><path d="M34 196Q${cx} ${cy} ${tx} ${ty}" fill="none" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/><path d="M14 210L62 174" stroke="#a9743f" stroke-width="13" stroke-linecap="round"/><circle cx="${tx}" cy="${ty}" r="6" fill="#ff4a1c"/>`}
+ return`<path d="${wave(188,3,1.4)}V330H-100Z" fill="var(--sea)" opacity=".85"/><path d="M${tx} ${ty}Q${(tx+372)/2} ${(ty+190)/2+sag} 372 190" fill="none" stroke="var(--ink)" stroke-width="1.8"/><ellipse cx="372" cy="190" rx="13" ry="3.5" fill="none" stroke="#fff" stroke-width="2"/><path d="M34 196Q${cx} ${cy} ${tx} ${ty}" fill="none" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/><path d="M14 210L62 174" stroke="#a9743f" stroke-width="13" stroke-linecap="round"/><circle cx="${tx}" cy="${ty}" r="6" fill="#ff4a1c"/>`}
 
 function biteLab(el,f,p){
  const B=BITES[f.id],st=strikeOf(f),A=STRIKE[st],rig=kitOf(f).rig,bob=rig=='bobber',lure=LURE.test(rig),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
