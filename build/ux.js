@@ -1,7 +1,7 @@
 // node ux.js <out> <chrome> : late in the day, shared links, near me, live legal-size check, calendar, no signal
 const pp=require('puppeteer-core'),[,,out,exe]=process.argv,U='http://localhost:4199/',W=ms=>new Promise(r=>setTimeout(r,ms)),fs=require('fs');
 (async()=>{const br=await pp.launch({executablePath:exe,headless:'shell'});
-const go=async(nm,fn,{w=390,h=800,clock,url=U}={})=>{const cx=await br.createBrowserContext(),p=await cx.newPage();await p.setViewport({width:w,height:h,hasTouch:w<800,isMobile:w<800});p.on('pageerror',e=>console.log(nm,'ERR',e.message));
+const go=async(nm,fn,{w=390,h=800,clock,url=U+'#map'}={})=>{const cx=await br.createBrowserContext(),p=await cx.newPage();await p.setViewport({width:w,height:h,hasTouch:w<800,isMobile:w<800});p.on('pageerror',e=>console.log(nm,'ERR',e.message));
  if(clock)await p.evaluateOnNewDocument(c=>{const D=Date,o=D.parse(c)-D.now();window.Date=class extends D{constructor(...a){a.length?super(...a):super(D.now()+o)}static now(){return D.now()+o}}},clock);
  try{await p.goto(url);await p.waitForFunction(()=>document.querySelector('#load').hidden,{timeout:25000});await W(600);await fn(p,s=>p.screenshot({path:`${out}/ux-${s}.png`}),cx)}catch(e){console.log(nm,'FAIL',e.message.slice(0,300))}await cx.close()};
 const txt=(p,s)=>p.$eval(s,e=>e.innerText.replace(/\s*\n+\s*/g,' | '));
