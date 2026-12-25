@@ -212,3 +212,4 @@ select{appearance:none;-webkit-appearance:none;padding-right:34px;background:var
 @media(max-width:820px){.step{padding-bottom:180px}#wRig .ptxt{min-height:0}#wRig .kbox{padding:14px}#wRig .learn{max-height:260px}#waterBody .step{padding-top:14px;gap:11px}.dots button{height:34px}#wBite .pic svg{max-height:26vh}#wBite .lab{gap:9px}#wBite .ctl .now{min-height:54px}}
 @media(max-width:820px) and (max-height:720px){#waterBody .step>.sub{display:none}}
 .pic svg{overflow:visible}#waterBody .nav:not(:has(.next)){grid-template-columns:auto 1fr}#wRig .kbox{grid-template-columns:1fr}#wRig .learn{order:-1;grid-column:1;grid-row:auto;max-height:none;max-width:none}#wRig .learn:not([data-all]){height:clamp(135px,22vh,240px)}
+.skip.home{margin:-10px 0 -6px}.skip[hidden]{display:none}
