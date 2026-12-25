@@ -38,7 +38,7 @@ Start the site on port 4199 with `PORT=4199 node build/serve.js`, then run these
 
 - `shot2.js`: main check of plans, tides, closed areas and legal size
 - `shot3.js`, `shot4.js`: the detailed map
-- `look.js`, `look2.js`: pictures of every screen. `SITE=https://chimchar12.github.io/first-cast/ node look2.js ...` checks the live site
+- `look.js`, `look2.js`: pictures of every screen. `SITE=https://chimchar12.github.io/noonfish/ node look2.js ...` checks the live site
 - `water2.js`, `lake.js`: the home page, bite chart, maps and a freshwater plan, light and dark
 - `bite.js`: the bite lesson, the practice round and every step at the water
 - `log.js`: the catch log and switching fish in the bite lesson

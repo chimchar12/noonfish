@@ -247,7 +247,7 @@ $('#me').onclick=()=>navigator.geolocation?navigator.geolocation.getCurrentPosit
 $('#key').onclick=e=>{const o=$('.legend').classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',o)};
 $('#zin').onclick=()=>map?.zoom(1.7);$('#zout').onclick=()=>map?.zoom(1/1.7);$('#zall').onclick=()=>map?.all();$('#zso').onclick=()=>map?.go(-118.35,33.75,innerWidth<=820?48:70,1);
 // ---- Share, calendar, offline
-const base=()=>/claude|localhost/.test(location.hostname)||location.protocol!='https:'?'https://chimchar12.github.io/first-cast/':location.origin+location.pathname;
+const base=()=>/claude|localhost/.test(location.hostname)||location.protocol!='https:'?'https://chimchar12.github.io/noonfish/':location.origin+location.pathname;
 const tripUrl=()=>{const p=S.spot,u=new URLSearchParams({at:p.lat.toFixed(4)+','+p.lon.toFixed(4),on:S.date,fish:target().id});if(p.id==null){u.set('water',p.kind);if(p.name)u.set('name',p.name)}return base()+'?'+u+'#plan'};
 function openLink(){const u=new URLSearchParams(location.search);if(!u.has('at'))return;const[lat,lon]=u.get('at').split(',').map(Number);history.replaceState(null,'',location.pathname+location.hash);if(!isFinite(lat)||!isFinite(lon))return;
  const k=u.get('water');let r;if(k&&Object.hasOwn(KINDS,k)){const i=map.info(lon,lat);if(!i)return;r={...i,lat,lon,kind:k,name:(u.get('name')||'').slice(0,60),sea:KINDS[k].w=='s'?1:0}}else{let m=.01,b=-1;SC.spots.forEach((s,i)=>{const d=Math.hypot(s.lat-lat,s.lon-lon);if(d<m){m=d;b=i}});if(b<0)return;r=map.spot(b)}
